@@ -36,3 +36,57 @@ body.page-leaving{animation:pageLeave .22s ease both;pointer-events:none}
 @keyframes pageEnter{from{opacity:0}to{opacity:1}}
 @keyframes pageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(8px)}}
 @media(max-width:800px){.nav{justify-content:space-between}.nav>.brand{position:static}.nav nav{display:none}}
+
+/* Unified premium navigation shared with the Rob Run order page */
+.topbar .nav{
+  position:relative;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+}
+.topbar .nav>.brand{
+  position:absolute;
+  left:0;
+  right:auto;
+  z-index:2;
+}
+.topbar .nav>nav{
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,3vw,42px);
+  padding:9px 24px;
+  border:1px solid #a987f52b;
+  border-radius:999px;
+  background:linear-gradient(110deg,#171321e8,#0d0c13e8);
+  box-shadow:0 8px 35px #0005,inset 0 1px #ffffff0b;
+  color:#c4c0cf;
+  font:500 11px "Space Grotesk",sans-serif;
+  letter-spacing:.2px;
+}
+.topbar .nav>nav a{
+  position:relative;
+  padding:5px 2px;
+  transition:color .22s,transform .22s;
+}
+.topbar .nav>nav a:after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  width:0;
+  height:2px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#8c63e9,#d4bdff);
+  transition:width .22s,left .22s;
+}
+.topbar .nav>nav a:hover{color:#fff;transform:translateY(-1px)}
+.topbar .nav>nav a:hover:after{width:100%;left:0}
+@media(max-width:800px){
+  .topbar .nav{height:62px;justify-content:space-between}
+  .topbar .nav>.brand{position:static}
+  .topbar .nav>nav{display:none}
+}

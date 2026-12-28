@@ -60,3 +60,30 @@ body.page-leaving{animation:productLeave .22s ease both;pointer-events:none}
 .details{margin-top:48px}
 body{animation:productEnter .48s ease both}
 @media(max-width:760px){.product-nav nav{display:none}.product-nav .nav-inner{justify-content:space-between}.product-hero .product-copy{padding:22px}.product-hero .hero-inner{padding:26px 0}.product-hero .hero-visual{height:300px}}
+
+/* Match homepage premium navigation exactly */
+.product-nav{height:68px}
+.product-nav .nav-inner{width:min(1180px,calc(100% - 48px));gap:24px}
+.product-nav nav{
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,3vw,42px);
+  padding:9px 24px;
+  border:1px solid #a987f52b;
+  border-radius:999px;
+  background:linear-gradient(110deg,#171321e8,#0d0c13e8);
+  box-shadow:0 8px 35px #0005,inset 0 1px #ffffff0b;
+  color:#c4c0cf;
+  font:500 11px "Space Grotesk",sans-serif;
+  letter-spacing:.2px;
+}
+.product-nav nav a{position:relative;padding:5px 2px;transition:color .22s,transform .22s}
+.product-nav nav a:after{
+  content:"";position:absolute;bottom:-5px;left:50%;width:0;height:2px;border-radius:5px;
+  background:linear-gradient(90deg,#8c63e9,#d4bdff);transition:width .22s,left .22s
+}
+.product-nav nav a:hover{color:#fff;transform:translateY(-1px)}
+.product-nav nav a:hover:after{width:100%;left:0}
+@media(max-width:760px){.product-nav{height:62px}.product-nav nav{display:none}}
