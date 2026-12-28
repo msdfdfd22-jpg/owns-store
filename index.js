@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const fs = require('node:fs');
@@ -57,6 +56,35 @@ const app = express();
 
 // Render proxy configuration
 app.set('trust proxy', 1);
+
+// TEMPORARY Discord connection test
+app.get('/discord-test', async (req, res) => {
+  try {
+    const r = await fetch(
+      'https://discord.com/api/oauth2/token',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: 'grant_type=invalid'
+      }
+    );
+
+    const response = await r.text();
+
+    res.json({
+      status: r.status,
+      contentType: r.headers.get('content-type'),
+      response: response.slice(0, 500)
+    });
+
+  } catch (e) {
+    res.status(500).json({
+      error: e.message
+    });
+  }
+});
 
 const states = new Map();
 
@@ -304,7 +332,6 @@ app.get('/api/auth/discord/callback', async (req, res) => {
       }
     );
 
-    // Read response safely, whether JSON or HTML
     const responseText = await tr.text();
 
     let td;
@@ -314,14 +341,12 @@ app.get('/api/auth/discord/callback', async (req, res) => {
     } catch {
       console.error('Discord returned non-JSON response:', {
         status: tr.status,
-        contentType: tr.headers.get('content-type'),
-        response: responseText.slice(0, 300)
+        contentType: tr.headers.get('content-type')
       });
 
       throw Error('Discord returned invalid response');
     }
 
-    // Improved OAuth error logging
     if (!tr.ok) {
       console.error('Discord OAuth token error:', {
         status: tr.status,
