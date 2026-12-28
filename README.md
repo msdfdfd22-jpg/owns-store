@@ -1,9 +1,10 @@
-# OWNS Website
+# OWNS Store update
 
-ملفات الموقع الرئيسية:
-- `index.html`: الصفحة الرئيسية لمجتمع OWNS.
-- `product.html`: صفحة منتج Rob Run المستقلة التي تفتح من زر «اكتشف المتجر» و«تصفح المتجر».
-- `styles.css` و`app.js`: تنسيق وتفاعلات الصفحة الرئيسية.
-- `product.css` و`product.js`: تنسيق وتفاعلات صفحة المنتج.
+Upload all files in this folder to the root of your GitHub Pages repository and replace files with matching names. Keep the existing image assets `owns-logo.webp` and `rob-run-owns.png` in the repository root.
 
-ارفع جميع الملفات في جذر مستودع GitHub Pages (`main` / `/(root)`) مع الاحتفاظ بملفات الصور الموجودة في المستودع.
+- `index.html`: OWNS community home page, English store section, and product availability table.
+- `product.html`: standalone English Rob Run product and order page.
+- `styles.css`, `product.css`: styles.
+- `app.js`, `product.js`: page interactions.
+
+The Explore Product buttons open `product.html` directly.

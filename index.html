@@ -16,7 +16,6 @@
   <div class="container nav">
     <a class="brand" href="#home"><img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/owns-logo.webp" alt="OWNS"><span>OWNS</span></a>
     <nav><a href="#store">المتجر</a><a href="#features">المميزات</a><a href="#status">الحالة والتحديثات</a><a href="#community">المجتمع</a></nav>
-    <a class="button button-small" href="product.html">تصفح المتجر <span>↙</span></a>
   </div>
 </header>
 
@@ -27,7 +26,7 @@
       <h1>اصنع تجربتك<br><span>على طريقتك.</span></h1>
       <p>وجهتك لمنتجاتنا الرقمية، آخر التحديثات، وكل جديد داخل مجتمع OWNS.</p>
       <div class="hero-actions">
-        <a class="button" href="product.html">اكتشف المتجر <span>←</span></a>
+        <a class="button" href="product.html">Explore Product <span>↗</span></a>
         <a class="button button-ghost" href="#community">عن المجتمع</a>
       </div>
       <div class="hero-note"><span class="live-dot"></span> نعمل باستمرار على تطوير تجربة OWNS</div>
@@ -41,21 +40,21 @@
 
   <section class="section container" id="store">
     <div class="section-heading">
-      <div><span class="overline">THE STORE</span><h2>المتجر <em>الرقمي</em></h2></div>
-      <p>منتجات مختارة بعناية — اختر المنتج لعرض تفاصيله.</p>
+      <div><span class="overline">THE STORE</span><h2>Digital <em>Store</em></h2></div>
+      <p>Explore our available digital products and view their details.</p>
     </div>
     <article class="product-card">
-      <button class="product-image" id="openProduct" aria-label="عرض تفاصيل Rob Run">
-        <img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/rob-run-owns.png" alt="منتج Rob Run">
-        <span class="image-tag">منتج رقمي</span>
-        <span class="image-open">عرض التفاصيل ↗</span>
-      </button>
+      <a class="product-image" href="product.html" aria-label="Explore Rob Run product details">
+        <img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/rob-run-owns.png" alt="Rob Run product">
+        <span class="image-tag">DIGITAL PRODUCT</span>
+        <span class="image-open">EXPLORE PRODUCT ↗</span>
+      </a>
       <div class="product-info">
-        <div class="product-topline"><span class="product-type">GRAPHICS / ROB RUN</span><span class="availability"><i></i> متاح للطلب</span></div>
-        <h3>Rob Run</h3>
-        <p>جرافيكس مخصص للعبة Rob Run. افتح صفحة المنتج للاطلاع على المدد والأسعار والتفاصيل.</p>
-        <div class="price-preview"><span>يبدأ من</span><strong>24 <small>ر.س</small></strong></div>
-        <button class="button full" id="openProduct2">عرض المنتج والأسعار <span>←</span></button>
+        <div class="product-topline"><span class="product-type">GRAPHICS / ROB RUN</span><span class="availability"><i></i> Available</span></div>
+        <h3>Rob Run External</h3>
+        <p>Premium graphics for Rob Run. Explore the product page for availability, plans, pricing, and details.</p>
+        <div class="price-preview"><span>Starting at</span><strong>24 <small>SAR</small></strong></div>
+        <a class="button full" href="product.html">Explore Product <span>↗</span></a>
       </div>
     </article>
   </section>
@@ -72,11 +71,15 @@
   </section>
 
   <section class="section container" id="status">
-    <div class="section-heading"><div><span class="overline">LIVE STATUS</span><h2>حالة <em>المنتج</em></h2></div><p>آخر حالة معلنة لمنتج Rob Run.</p></div>
-    <div class="status-panel">
-      <div class="status-main"><span class="status-light"></span><div><b>Rob Run</b><small>حالة المنتج الحالية</small></div><strong>متاح</strong></div>
-      <div class="status-divider"></div>
-      <div class="updates"><span class="overline">LATEST UPDATE</span><b>إطلاق صفحة المنتج في متجر OWNS</b><p>تم تجهيز صفحة تعريفية للمنتج مع خيارات المدة والأسعار.</p><small>آخر تحديث: 28 ديسمبر 2026</small></div>
+    <div class="section-heading"><div><span class="overline">LIVE STATUS</span><h2>Product <em>Status</em></h2></div><p>Live availability and the latest 30-day status history.</p></div>
+    <div class="uptime-table" role="table" aria-label="Rob Run product status">
+      <div class="uptime-head" role="row"><span>PRODUCT</span><span>AVAILABILITY</span><span>LAST 30 DAYS</span><span>DETAILS</span></div>
+      <div class="uptime-row" role="row">
+        <div class="uptime-product"><img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/rob-run-owns.png" alt="Rob Run External"><span><b>ROB RUN External</b><small>ROB RUN Graphics</small></span></div>
+        <div><span class="undetected"><i>✓</i> Undetected</span></div>
+        <div class="uptime-bars" aria-label="30 days operational"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div><a class="details-button" href="product.html">Product details <span>→</span></a></div>
+      </div>
     </div>
   </section>
 
@@ -90,25 +93,6 @@
 
 <footer><div class="container footer-inner"><a class="brand" href="#home"><img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/owns-logo.webp" alt=""><span>OWNS</span></a><span>© 2026 OWNS — جميع الحقوق محفوظة</span><a href="#home">العودة للأعلى ↑</a></div></footer>
 
-<div class="modal-backdrop" id="productModal" aria-hidden="true">
-  <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="closeProduct" aria-label="إغلاق">×</button>
-    <div class="modal-image"><img src="https://raw.githubusercontent.com/msdfdfd22-jpg/owns-store/main/rob-run-owns.png" alt="Rob Run"></div>
-    <div class="modal-content">
-      <span class="overline">OWNS DIGITAL PRODUCT</span>
-      <h2 id="modalTitle">Rob Run</h2>
-      <p>جرافيكس للعبة Rob Run. اختر مدة المنتج لعرض السعر، ثم تواصل مع فريق OWNS لإتمام الطلب.</p>
-      <div class="plan-list">
-        <button class="plan selected" data-price="24" data-label="يوم واحد"><span><b>يوم واحد</b><small>وصول لمدة 24 ساعة</small></span><strong>24 <small>ر.س</small></strong></button>
-        <button class="plan" data-price="42" data-label="3 أيام"><span><b>3 أيام</b><small>وصول لمدة 72 ساعة</small></span><strong>42 <small>ر.س</small></strong></button>
-        <div class="plan disabled"><span><b>شهر</b><small>غير متوفر حالياً</small></span><strong>—</strong></div>
-      </div>
-      <div class="modal-total"><span>السعر المحدد</span><strong id="selectedPrice">24 ر.س</strong></div>
-      <a class="button full" href="#" id="orderLink">متابعة الطلب عبر Discord ↗</a>
-      <small class="modal-hint">تنبيه: الطلب والدفع الإلكتروني غير مفعّلين في هذه النسخة التجريبية.</small>
-    </div>
-  </section>
-</div>
 <script src="app.js"></script>
 </body>
 </html>
