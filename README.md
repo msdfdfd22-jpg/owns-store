@@ -1,16 +1,21 @@
-# OWNS Orders API (No Discord bot required)
+# OWNS Store v2
 
-This is a Node.js API for the OWNS static GitHub Pages website and its private web admin dashboard. It uses Discord OAuth2 only to identify customers and the authorized administrator. It does not run a Discord bot, send DMs, or post orders to a Discord channel.
+This project replaces Discord OAuth with OWNS username/password accounts. It includes a static frontend (GitHub Pages compatible) and an Express API (Render compatible).
 
 ## Deploy
+1. Upload all files and folders from this package to the root of the `owns-store` GitHub repository. The root-level HTML/CSS/JS files are for GitHub Pages; the matching `public/` folder is used by Render.
+2. Keep GitHub Pages configured for `main` / root. The frontend API address is in both `config.js` (GitHub Pages) and `public/config.js` (Render).
+3. In the Render web service, use Node 22, Build Command `npm install`, Start Command `npm start`.
+4. Add these Render Environment variables:
+   - `JWT_SECRET`: random secret, at least 32 characters.
+   - `ADMIN_USERNAME`: admin username, 3-24 lowercase letters/numbers/underscore.
+   - `ADMIN_PASSWORD`: unique password, at least 12 characters.
+   - `DISCORD_WEBHOOK_URL`: Discord channel webhook URL (optional until configured).
+   - `DATABASE_PATH=./data/owns.sqlite`
+   - `UPLOAD_DIR=./private-uploads`
+   - `MAX_RECEIPT_MB=6`
+5. Keep `.env` and webhook URL private. Never put the webhook URL in GitHub or frontend files.
 
-1. Use Node.js 20.11+. Copy `.env.example` to `.env` on your host.
-2. Set `DISCORD_CLIENT_SECRET`, your own Discord user ID in `ADMIN_DISCORD_IDS` (pre-filled with the ID you provided), and a random `JWT_SECRET` of 32+ characters.
-3. Set `DISCORD_REDIRECT_URI` to `https://YOUR-API-HOST/api/auth/discord/callback`; add that exact URL in Discord Developer Portal OAuth2 Redirects.
-4. Set `ADMIN_FRONTEND_URL` to the secret admin page URL shown in the root README.
-5. Run `npm install` and `npm start`. Use persistent storage for `data/` and `private-uploads/`.
-6. Set `API_BASE_URL` in the website `config.js` to the API HTTPS origin.
+The admin account is created automatically on first boot using `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Public registration only creates regular users. The first version supports the Rob Run External product in the update selector; add more product options in `index.js` and `public/admin.html` when needed.
 
-## Access and privacy
-
-Admin API endpoints require both a valid Discord OAuth token and a matching Discord user ID in `ADMIN_DISCORD_IDS`. The hidden page URL is not authentication. Receipts are private and served only to an authenticated admin. The admin dashboard response does not include license keys. Only the matching customer can receive their license through `/api/me/orders`. Payment is verified manually before approval.
+**Important:** Render's ephemeral filesystem can lose SQLite data and uploaded receipts on redeploy/restart unless a persistent disk is attached. Before taking real orders, configure persistent storage or migrate to a managed database/object storage.

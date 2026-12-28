@@ -1,17 +1,13 @@
 {
-  "name": "owns-store-orders-api",
-  "version": "1.0.0",
+  "name": "owns-store",
+  "version": "2.0.0",
   "private": true,
-  "description": "OWNS store API and protected web admin dashboard",
+  "description": "OWNS Store with username/password accounts and admin updates",
   "main": "index.js",
-  "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js"
-  },
-  "engines": {
-    "node": "22.x"
-  },
+  "engines": { "node": "22.x" },
+  "scripts": { "start": "node index.js" },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "better-sqlite3": "^11.8.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

@@ -1,9 +1,5 @@
-.env
-.env.*
-!.env.example
 node_modules/
-data/
-private-uploads/
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
+.env
+data/*.sqlite*
+private-uploads/*
+!private-uploads/.gitkeep
