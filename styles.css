@@ -14,3 +14,25 @@
 .details-button span{font-size:16px}
 @media(max-width:800px){.uptime-head{display:none}.uptime-row{grid-template-columns:1fr 1fr;gap:16px;padding:20px}.uptime-bars{grid-column:1/-1;grid-row:2}.uptime-row>div:last-child{justify-self:end}.uptime-bars i{height:24px}}
 @media(max-width:480px){.uptime-row{grid-template-columns:1fr;gap:14px}.uptime-row>div:last-child{justify-self:stretch}.details-button{width:100%}.uptime-bars{grid-column:auto;grid-row:auto}.uptime-product b{font-size:13px}}
+
+/* Refined centered navigation and motion system */
+.nav{position:relative;justify-content:center}
+.nav>.brand{position:absolute;right:0}
+.nav nav{margin-inline:auto;justify-content:center;gap:clamp(22px,4vw,48px);padding:9px 24px;border:1px solid #a987f52b;border-radius:999px;background:linear-gradient(110deg,#171321d9,#0d0c13d9);box-shadow:0 8px 35px #0005,inset 0 1px #ffffff0b}
+.nav nav a{position:relative;padding:5px 2px;transition:color .22s,transform .22s}
+.nav nav a:after{content:"";position:absolute;bottom:-5px;right:50%;width:0;height:2px;border-radius:5px;background:linear-gradient(90deg,#8c63e9,#d4bdff);transition:width .22s,right .22s}
+.nav nav a:hover{color:#fff;transform:translateY(-1px)}
+.nav nav a:hover:after{width:100%;right:0}
+.section-heading{display:block;text-align:center;margin-bottom:34px}
+.section-heading .overline{display:inline-block;margin-bottom:7px}
+.section-heading h2{margin:0;font-size:clamp(29px,3.2vw,38px)}
+.section-heading>p{margin:10px auto 0;max-width:560px}
+.reveal{opacity:0;transform:translateY(24px) scale(.99);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+body{animation:pageEnter .45s ease both}
+body.page-leaving{animation:pageLeave .22s ease both;pointer-events:none}
+.product-card,.feature,.uptime-table,.community-panel,.hero-art{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.product-card:hover,.feature:hover{transform:translateY(-4px);border-color:#a987f55c;box-shadow:0 18px 55px #0005}
+@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+@keyframes pageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(8px)}}
+@media(max-width:800px){.nav{justify-content:space-between}.nav>.brand{position:static}.nav nav{display:none}}

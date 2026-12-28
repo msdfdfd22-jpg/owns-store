@@ -1,10 +1,8 @@
-# OWNS Store update
+# OWNS Store
 
-Upload all files in this folder to the root of your GitHub Pages repository and replace files with matching names. Keep the existing image assets `owns-logo.webp` and `rob-run-owns.png` in the repository root.
+Upload all seven files to the root of the `owns-store` GitHub repository and replace files with the same names.
 
-- `index.html`: OWNS community home page, English store section, and product availability table.
-- `product.html`: standalone English Rob Run product and order page.
-- `styles.css`, `product.css`: styles.
-- `app.js`, `product.js`: page interactions.
-
-The Explore Product buttons open `product.html` directly.
+- `index.html` is the English OWNS homepage.
+- `product.html` is the dedicated Rob Run order page.
+- Both pages share the same navigation labels and point to the same homepage sections.
+- Keep the existing repository image assets (`owns-logo.webp` and `rob-run-owns.png`).
