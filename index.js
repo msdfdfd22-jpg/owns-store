@@ -54,6 +54,10 @@ const uploadDir = path.resolve(
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const app = express();
+
+// Render proxy configuration
+app.set('trust proxy', 1);
+
 const states = new Map();
 
 const limiter = rateLimit({
@@ -300,9 +304,24 @@ app.get('/api/auth/discord/callback', async (req, res) => {
       }
     );
 
-    const td = await tr.json();
+    // Read response safely, whether JSON or HTML
+    const responseText = await tr.text();
 
-    // Improved Discord OAuth error logging
+    let td;
+
+    try {
+      td = JSON.parse(responseText);
+    } catch {
+      console.error('Discord returned non-JSON response:', {
+        status: tr.status,
+        contentType: tr.headers.get('content-type'),
+        response: responseText.slice(0, 300)
+      });
+
+      throw Error('Discord returned invalid response');
+    }
+
+    // Improved OAuth error logging
     if (!tr.ok) {
       console.error('Discord OAuth token error:', {
         status: tr.status,
